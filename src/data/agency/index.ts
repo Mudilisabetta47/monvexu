@@ -13,6 +13,11 @@ export const CONTENT_UPDATED = new Date('2026-09-25');
 
 export const AGENCY_BASE = '/werbeagentur';
 
+/** Die klassischen Werbe-Leistungen: Startseite, Menü und Fußzeile zeigen nur diese. */
+export const adServices = ['branding', 'social-media', 'google-ads', 'webdesign', 'seo', 'print-werbemittel', 'fahrzeugbeschriftung']
+  .map((slug) => getService(slug))
+  .filter((s) => !!s);
+
 export const getIndustry = (slug: string) => industries.find((i) => i.slug === slug);
 export const getSubIndustry = (parent: Industry, slug: string) => parent.subpages?.find((s) => s.slug === slug);
 

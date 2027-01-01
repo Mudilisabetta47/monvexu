@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Building2, Clock } from 'lucide-react';
+import { HeroVisual } from '@/components/agentur/HeroVisual';
 import { AgencyHero } from '@/components/agency/AgencyHero';
 import { AgencyCta } from '@/components/agency/AgencyCta';
 import { Block } from '@/components/agency/Sections';
@@ -30,6 +32,7 @@ export default function BranchenPage() {
         eyebrow="Branchen"
         h1="Werbeagentur für Ihre Branche"
         lead="Ein Anwalt braucht einen anderen Auftritt als eine Fahrschule, ein Handwerker andere Kunden als ein Hotel. Unsere Branchenseiten zeigen, worauf es jeweils ankommt – mit eigenen Inhalten statt Textbausteinen."
+        aside={<HeroVisual icon={Building2} label="Branchen" />}
       />
       {groups.map((g, gi) => (
         <Block key={g} tone={gi % 2 === 0 ? 'white' : 'paper'} className="!py-16">
@@ -58,7 +61,8 @@ export default function BranchenPage() {
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {industryPipeline.map((n) => (
-            <li key={n} className="rounded-full border border-dashed border-ink/25 px-4 py-2 text-[.85rem] text-graphite">
+            <li key={n} className="inline-flex items-center gap-2 rounded-full border border-dashed border-ink/25 px-4 py-2 text-[.85rem] text-graphite">
+              <Clock size={15} aria-hidden className="text-ember" />
               {n}
             </li>
           ))}

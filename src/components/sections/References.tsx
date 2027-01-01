@@ -120,19 +120,16 @@ export function References() {
       <div className="shell">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-5xl">
-            <p className="flex items-center gap-4 text-[.72rem] font-semibold uppercase tracking-[.32em] text-white/60">
-              <span aria-hidden className="h-px w-10 bg-ember sm:w-12" />
-              Referenzen
-            </p>
-            <h2 id="ref-title" className="mt-5 text-[clamp(2.2rem,1.2rem+4vw,4.6rem)] font-light leading-[1.04] tracking-[-0.03em] text-white sm:mt-6">
-              Unternehmen, mit denen <span className="whitespace-nowrap">wir <em className="font-serif font-normal italic text-ember">arbeiten.</em></span>
+            <p className="text-[.8rem] font-bold uppercase tracking-[.18em] text-ember">Kunden</p>
+            <h2 id="ref-title" className="poster mt-4 max-w-4xl text-[clamp(2.8rem,1.4rem+5vw,6rem)] text-white">
+              Unternehmen, mit denen wir <span className="text-ember">arbeiten.</span>
             </h2>
             <p className="mt-5 max-w-xl text-[1.02rem] leading-relaxed text-white/60 sm:mt-6 sm:text-[1.08rem]">
               Eine Auswahl von {references.length} Unternehmen aus Bremen, Niedersachsen und Dubai, von der Fahrschule bis zum Kfz-Betrieb.
             </p>
           </div>
           <Link href="/#kontakt" className="group hidden w-fit items-center gap-3 rounded-full bg-white py-3 pl-7 pr-3 text-[1rem] font-semibold text-ink transition-colors duration-500 hover:bg-ember hover:text-white sm:inline-flex">
-            Anfragen
+            Kontaktiere uns
             <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight size={18} />
             </span>
@@ -161,9 +158,9 @@ export function References() {
 
       <div className="shell">
         <div className="mt-12 flex flex-col items-stretch justify-between gap-6 border-t border-white/12 pt-8 sm:mt-16 sm:flex-row sm:items-center sm:pt-10">
-          <p className="max-w-xl text-[1.3rem] font-light leading-snug text-white/85 sm:text-[1.5rem]">Ihr Unternehmen könnte hier stehen.</p>
+          <p className="max-w-xl text-[1.3rem] font-light leading-snug text-white/85 sm:text-[1.5rem]">Dein Unternehmen könnte hier stehen.</p>
           <Link href="/#kontakt" className="group inline-flex min-h-[3.4rem] items-center justify-between gap-3 rounded-full bg-ember py-3 pl-7 pr-3 text-[1.05rem] font-semibold text-white transition-colors duration-500 hover:bg-white hover:text-ink sm:justify-start">
-            Jetzt anfragen
+            Kontaktiere uns
             <span aria-hidden className="grid h-10 w-10 place-items-center rounded-full bg-white/20 transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight size={18} />
             </span>

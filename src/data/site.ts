@@ -73,12 +73,10 @@ export type MegaId = 'products' | 'brands' | 'agency';
 export type NavItem = { label: string; href: string; /** Öffnet ein Mega-Menü (Desktop) bzw. einen Aufklappbereich (Mobil). */ mega?: MegaId };
 
 export const nav: NavItem[] = [
-  { label: 'Produkte', href: '/produkte', mega: 'products' },
-  { label: 'Leistungen', href: '/werbeagentur', mega: 'agency' },
-  { label: 'Brands', href: '/#brands', mega: 'brands' },
-  { label: 'Technologie', href: '/#technologie' },
-  { label: 'Unternehmen', href: '/#unternehmen' },
-  { label: 'Kontakt', href: '/#kontakt' },
+  { label: 'Leistungen', href: '/#leistungen', mega: 'agency' },
+  { label: 'Arbeiten', href: '/#arbeiten' },
+  { label: 'Kunden', href: '/#referenzen' },
+  { label: 'Branchen', href: '/werbeagentur/branchen' },
 ];
 
 export const legalNav: NavItem[] = [

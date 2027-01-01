@@ -46,6 +46,15 @@
   .shell {
     @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-12;
   }
+  /* Plakat-Überschrift der Agentur-Startseite: Archivo schmal und fett */
+  .poster {
+    font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+    font-weight: 900;
+    font-stretch: 62%;
+    text-transform: uppercase;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
   .eyebrow {
     @apply font-mono text-eyebrow uppercase text-graphite;
   }
@@ -227,14 +236,11 @@
 
 @keyframes mx-fill { from { width: 0; } to { width: 100%; } }
 
-/* ---------- Kräftige Titel (Archivo ExtraBold, eng gesetzt) ---------- */
-.display-title,
-.text-h1,
-.text-h2,
-.display-h3,
-.text-h3 {
+/* ---------- Überschriften: dieselbe Plakatschrift auf allen Agentur-Seiten (der Softwarebereich behält seine eigene) ---------- */
+:where(main) :is(.display-title, .text-h1, .text-h2, .display-h3, .text-h3):not(.sw *) {
   font-family: var(--font-display), var(--font-geist-sans), sans-serif;
-  font-weight: 800;
-  font-stretch: 100%;
-  letter-spacing: -0.035em;
+  font-weight: 900;
+  font-stretch: 62%;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }

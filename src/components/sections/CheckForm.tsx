@@ -3,9 +3,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, m } from 'framer-motion';
-import { Check } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
-import { Field, fieldBase } from './ContactForm';
+import { Building2, Check, Globe, Mail, Phone, UserRound } from 'lucide-react';
+import { Field, SubmitButton, fieldBase } from './ContactForm';
 import { EASE } from '@/lib/motion';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -69,21 +68,21 @@ export function CheckForm({ topic }: { topic: string }) {
           <p className="mt-3 max-w-md text-graphite">Wir schauen uns Ihr Google-Profil und Ihre Website an und melden uns bei Ihnen mit drei konkreten Verbesserungen.</p>
         </m.div>
       ) : (
-        <m.form key="form" onSubmit={onSubmit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid gap-7" aria-busy={status === 'sending'}>
-          <Field id="ck-name" label="Name" required error={errors.name}>
+        <m.form key="form" onSubmit={onSubmit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid gap-4" aria-busy={status === 'sending'}>
+          <Field id="ck-name" label="Name" required icon={UserRound} error={errors.name}>
             <input id="ck-name" name="name" autoComplete="name" placeholder="Name" className={fieldBase} aria-invalid={!!errors.name} />
           </Field>
-          <Field id="ck-company" label="Unternehmen" required error={errors.company}>
+          <Field id="ck-company" label="Unternehmen" required icon={Building2} error={errors.company}>
             <input id="ck-company" name="company" autoComplete="organization" placeholder="Unternehmen" className={fieldBase} aria-invalid={!!errors.company} />
           </Field>
-          <Field id="ck-email" label="E-Mail" required error={errors.email}>
+          <Field id="ck-email" label="E-Mail" required icon={Mail} error={errors.email}>
             <input id="ck-email" name="email" type="email" autoComplete="email" placeholder="E-Mail" className={fieldBase} aria-invalid={!!errors.email} />
           </Field>
-          <div className="grid gap-7 sm:grid-cols-2">
-            <Field id="ck-phone" label="Telefon (für den Rückruf)">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id="ck-phone" label="Telefon (für den Rückruf)" icon={Phone}>
               <input id="ck-phone" name="phone" type="tel" autoComplete="tel" placeholder="Telefon" className={fieldBase} />
             </Field>
-            <Field id="ck-site" label="Ihre Website (falls vorhanden)">
+            <Field id="ck-site" label="Website (optional)" icon={Globe}>
               <input id="ck-site" name="siteUrl" type="text" inputMode="url" autoComplete="url" placeholder="Website" className={fieldBase} />
             </Field>
           </div>
@@ -113,12 +112,10 @@ export function CheckForm({ topic }: { topic: string }) {
             )}
           </div>
 
-          <div className="flex flex-col items-start gap-4">
-            <Button type="submit" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Wird gesendet …' : 'Website-Check anfordern'}
-            </Button>
+          <div className="grid gap-3">
+            <SubmitButton busy={status === 'sending'}>Website-Check anfordern</SubmitButton>
             {status === 'error' && (
-              <p role="alert" className="text-[.9rem] text-ember-deep">
+              <p role="alert" className="text-[.9rem] font-medium text-ember-deep">
                 {serverMsg}
               </p>
             )}

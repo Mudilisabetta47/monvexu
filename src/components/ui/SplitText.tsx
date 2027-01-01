@@ -60,7 +60,7 @@ export function SplitText({ text, as = 'h2', className, accentClassName, delay =
             };
             return (
               <span key={wi}>
-                <span className="inline-block -mb-[.14em] -mt-[.08em] overflow-hidden pb-[.14em] pt-[.08em] align-bottom">
+                <span className="inline-block -mb-[.14em] -mt-[.18em] overflow-hidden pb-[.14em] pt-[.18em] align-bottom">
                   <m.span
                     className={cn('inline-block origin-left will-change-transform', word.accent && (accentClassName ?? 'serif-i'))}
                     {...anim}

@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
+import { IconBadge } from '@/components/agentur/IconBadge';
+import { industryIcon } from '@/components/agentur/icons';
 import { Reveal } from '@/components/ui/Reveal';
 import { Block } from './Sections';
 import { SectionHead } from '@/components/ui/SectionHead';
@@ -11,6 +13,7 @@ export function IndustryCard({ industry, href, i = 0 }: { industry: Industry; hr
     <Reveal delay={(i % 3) * 0.06}>
       <Link href={href} className="group flex h-full flex-col justify-between rounded-[24px] border border-line bg-white p-7 shadow-card transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-lift">
         <div>
+          <IconBadge icon={industryIcon(industry.slug)} size="lg" tone="solid" className="mb-6 transition-transform duration-500 group-hover:-rotate-6" />
           <span className="font-mono text-[.64rem] uppercase tracking-[.16em] text-graphite">{industry.group}</span>
           <h3 className="mt-4 text-h3 font-semibold">{industry.name}</h3>
           <p className="mt-3 leading-relaxed text-graphite">{industry.blurb}</p>
@@ -50,7 +53,10 @@ export function RegionGrid({ industry, regions, index = '07' }: { industry: Indu
     <li key={r.region.slug}>
       <Link href={regionPath(industry, r.region)} className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-paper p-5 transition-all duration-500 hover:-translate-y-0.5 hover:bg-white hover:shadow-card">
         <span className="flex items-center justify-between gap-3 text-[1.05rem] font-semibold tracking-tight">
-          {r.region.name}
+          <span className="flex min-w-0 items-center gap-2">
+            <MapPin size={17} aria-hidden className="shrink-0 text-ember" />
+            {r.region.name}
+          </span>
           <ArrowUpRight size={15} className="shrink-0 text-mute transition-transform duration-500 group-hover:rotate-45 group-hover:text-ember" />
         </span>
         <span className="mt-2 text-[.82rem] leading-snug text-graphite">{r.region.places.slice(0, 4).join(' · ')}</span>

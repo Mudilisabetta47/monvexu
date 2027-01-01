@@ -5,17 +5,20 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
 import { m } from 'framer-motion';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Building2, ChevronDown, Handshake, Images, Megaphone, Menu, X, type LucideIcon } from 'lucide-react';
 import { MonvexLogo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
+import { serviceIcon } from '@/components/agentur/icons';
 import { MegaPanel } from './MegaMenu';
 import { getLenis } from './SmoothScroll';
-import { agencyServices, industries, industryPath, servicePath } from '@/data/agency';
+import { adServices, servicePath } from '@/data/agency';
 import { brands } from '@/data/brands';
 import { products } from '@/data/products';
-import { company, nav, type MegaId } from '@/data/site';
+import { legal, nav, type MegaId } from '@/data/site';
 import { EASE } from '@/lib/motion';
 import { cn } from '@/lib/cn';
+
+const NAV_ICONS: Record<string, LucideIcon> = { Leistungen: Megaphone, Arbeiten: Images, Kunden: Handshake, Branchen: Building2 };
 
 export function Nav() {
   const pathname = usePathname();
@@ -97,17 +100,18 @@ export function Nav() {
             {nav.map((item) => {
               const isOpen = mega === item.mega && !!item.mega;
               const base = cn(
-                'group relative flex items-center gap-1 rounded-full px-3 py-2 text-[.92rem] font-medium transition-colors xl:px-4',
-                dark ? 'text-white/70 hover:text-white' : 'text-graphite hover:text-ink',
-                isOpen && (dark ? '!text-white' : '!text-ink'),
+                'poster group relative flex items-center gap-1 rounded-full px-3 py-2 text-[1.4rem] !leading-none transition-colors xl:px-4',
+                dark ? 'text-white/85 hover:text-white' : 'text-ink hover:text-ember',
+                isOpen && (dark ? '!text-white' : '!text-ember'),
               );
               const underline = (
-                <span className={cn('absolute -bottom-1 left-0 h-px w-full origin-left bg-ember transition-transform duration-500 ease-out', isOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
+                <span className={cn('absolute -bottom-1.5 left-0 h-[3px] w-full origin-left rounded-full bg-ember transition-transform duration-500 ease-out', isOpen ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
               );
               if (!item.mega) {
                 return (
                   <Link key={item.href} href={item.href} onMouseEnter={closeMegaSoon} onFocus={closeMegaNow} className={base}>
-                    <span className="relative">
+                    <span className="relative flex items-center gap-2">
+                      <NavIcon label={item.label} />
                       {item.label}
                       {underline}
                     </span>
@@ -118,7 +122,8 @@ export function Nav() {
               return (
                 <div key={item.href} className="relative flex items-center" onMouseEnter={() => openMega(id)}>
                   <Link href={item.href} className={base} onClick={closeMegaNow} onFocus={() => openMega(id)}>
-                    <span className="relative">
+                    <span className="relative flex items-center gap-2">
+                      <NavIcon label={item.label} />
                       {item.label}
                       {underline}
                     </span>
@@ -139,9 +144,9 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <div className="hidden sm:block lg:hidden xl:block">
-              <Button href="/#kontakt" magnetic={false} variant={dark ? 'light' : 'primary'} className="!rounded-full !py-1 !pl-5 !pr-1 text-[.88rem] [&>span:last-child]:!h-9 [&>span:last-child]:!w-9 [&>span:last-child]:!rounded-full">
-                Kontakt aufnehmen
+            <div className="hidden sm:block">
+              <Button href="/#kontakt" magnetic={false} variant={dark ? 'light' : 'primary'} className={cn('!rounded-full !py-1 !pl-6 !pr-1 text-[.95rem] !font-semibold [&>span:last-child]:!h-10 [&>span:last-child]:!w-10 [&>span:last-child]:!rounded-full', !dark && '!bg-ember hover:!bg-ink')}>
+                Kontaktiere uns
               </Button>
             </div>
             <button
@@ -192,32 +197,33 @@ export function Nav() {
             animate={{ clipPath: 'circle(150% at calc(100% - 40px) 40px)' }}
             exit={{ clipPath: 'circle(0% at calc(100% - 40px) 40px)' }}
             transition={{ duration: 0.8, ease: EASE }}
-            className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-ink px-6 pb-8 pt-28 text-white lg:hidden"
+            className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-ember px-6 pb-8 pt-24 text-ink lg:hidden"
           >
-            <div className="grid-bg-dark pointer-events-none absolute inset-0 opacity-60" />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(circle_at_80%_10%,#ff8a5c,transparent_65%)]" />
             <nav aria-label="Mobile Navigation" className="relative flex flex-1 flex-col justify-center gap-1 py-6">
               {nav.map((item, i) => {
                 const sub = item.mega === mobileSub;
-                const links =
-                  item.mega === 'products'
-                    ? [...products.map((pr) => ({ label: pr.name, href: pr.href })), { label: 'Alle Produkte', href: '/produkte' }]
-                    : item.mega === 'brands'
-                    ? [...brands.map((b) => ({ label: b.name, href: `/brands/${b.slug}` })), { label: 'Alle Marken', href: '/brands' }]
-                    : item.mega === 'agency'
-                      ? [
-                          { label: 'Übersicht', href: '/werbeagentur' },
-                          ...agencyServices.slice(0, 6).map((s) => ({ label: s.name, href: servicePath(s.slug) })),
-                          ...industries.slice(0, 4).map((x) => ({ label: `Für ${x.name}`, href: industryPath(x) })),
-                          { label: 'Alle Branchen', href: '/werbeagentur/branchen' },
-                          { label: 'KI-Website-Check', href: '/website-check' },
-                        ]
-                      : [];
+                  const links =
+                  item.mega === 'agency'
+                    ? [...adServices.map((x) => ({ label: x.name, href: servicePath(x.slug), icon: serviceIcon(x.slug) })), { label: 'Alle Leistungen', href: '/werbeagentur/leistungen', icon: ArrowUpRight }]
+                    : item.mega === 'products'
+                      ? [...products.map((pr) => ({ label: pr.name, href: pr.href })), { label: 'Alle Produkte', href: '/produkte' }]
+                      : item.mega === 'brands'
+                        ? [...brands.map((b) => ({ label: b.name, href: `/brands/${b.slug}` })), { label: 'Alle Marken', href: '/brands' }]
+                        : [];
                 return (
                   <div key={item.href}>
                     <div className="overflow-hidden">
                       <m.div initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.25 + i * 0.07 }} className="flex items-center justify-between gap-3">
-                        <Link href={item.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-2 text-[clamp(2.4rem,11vw,4.2rem)] font-semibold leading-none tracking-[-0.05em]">
-                          <span className="font-mono text-[.7rem] font-normal tracking-widest text-white/40">0{i + 1}</span>
+                        <Link href={item.href} onClick={() => setOpen(false)} className="poster flex min-w-0 items-center gap-3 py-2 text-[clamp(2.5rem,11vw,5rem)]">
+                                                    {(() => {
+                            const Icon = NAV_ICONS[item.label];
+                            return Icon ? (
+                              <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink text-white">
+                                <Icon size={23} strokeWidth={1.9} />
+                              </span>
+                            ) : null;
+                          })()}
                           {item.label}
                         </Link>
                         {item.mega && (
@@ -226,7 +232,7 @@ export function Nav() {
                             aria-expanded={sub}
                             aria-label={`${item.label}: Unterpunkte ${sub ? 'einklappen' : 'ausklappen'}`}
                             onClick={() => setMobileSub(sub ? null : (item.mega as MegaId))}
-                            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 text-white"
+                            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-ink text-ink"
                           >
                             <ChevronDown size={18} className={cn('transition-transform duration-500', sub && 'rotate-180')} />
                           </button>
@@ -240,15 +246,19 @@ export function Nav() {
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.5, ease: EASE }}
-                          className="ml-9 grid grid-cols-2 gap-x-4 gap-y-1 overflow-hidden border-l border-white/15 pl-4"
+                          className="grid gap-y-0.5 overflow-hidden border-l-4 border-ink pl-4"
                         >
-                          {links.map((l) => (
-                            <li key={l.href}>
-                              <Link href={l.href} onClick={() => setOpen(false)} className="block py-1.5 text-[.98rem] text-white/75 transition-colors hover:text-ember">
-                                {l.label}
-                              </Link>
-                            </li>
-                          ))}
+                          {links.map((l) => {
+                            const Icon = 'icon' in l ? (l.icon as LucideIcon) : null;
+                            return (
+                              <li key={l.href}>
+                                <Link href={l.href} onClick={() => setOpen(false)} className="flex items-center gap-3 py-2 text-[1.15rem] font-semibold transition-colors hover:text-white">
+                                  {Icon && <Icon size={19} strokeWidth={2.1} aria-hidden className="shrink-0" />}
+                                  {l.label}
+                                </Link>
+                              </li>
+                            );
+                          })}
                         </m.ul>
                       )}
                     </AnimatePresence>
@@ -256,14 +266,26 @@ export function Nav() {
                 );
               })}
             </nav>
-            <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }} className="relative mt-10 border-t border-white/15 pt-6 text-sm text-white/60">
-              <p className="font-medium text-white">{company.legalName}</p>
-              <p>{company.address.street}, {company.address.zip} {company.address.city}</p>
-              <p className="mt-4 font-mono text-[.7rem] uppercase tracking-[.2em] text-ember">{company.tagline}</p>
+            <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.6 }} className="relative mt-8 text-center">
+              <Link href="/#kontakt" onClick={() => setOpen(false)} className="flex items-center justify-center gap-3 rounded-full bg-ink py-4 text-[1.15rem] font-semibold text-white">
+                Kontaktiere uns <ArrowUpRight size={19} aria-hidden />
+              </Link>
+              {legal.phone && (
+                <a href={`tel:${legal.phone.replace(/\s/g, '')}`} className="mt-4 block text-[1.05rem] font-semibold">
+                  {legal.phone}
+                </a>
+              )}
+              <p className="mt-2 text-sm font-medium text-ink/70">Deine Werbeagentur aus Bremen</p>
             </m.div>
           </m.div>
         )}
       </AnimatePresence>
     </>
   );
+}
+
+/** Kleines Icon im Menü, erst ab breiten Bildschirmen (sonst wird es eng). */
+function NavIcon({ label }: { label: string }) {
+  const Icon = NAV_ICONS[label];
+  return Icon ? <Icon size={17} strokeWidth={2.2} aria-hidden className="hidden shrink-0 text-ember xl:block" /> : null;
 }

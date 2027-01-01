@@ -2,28 +2,20 @@ import { brands } from '@/data/brands';
 import { SITE_URL, company, legal } from '@/data/site';
 
 export const SEO = {
-  title: 'MONVEX – Software, digitale Produkte & Werbeagentur aus Bremen',
-  description:
-    'MONVEX UG aus Bremen entwickelt eigene Software und digitale Produkte (MONVEX BusOS, EasyKFZ24), dazu Webentwicklung, Markenentwicklung, Online-Marketing und Werbeagentur-Leistungen.',
+  title: 'MONVEX – Werbeagentur Bremen für Websites, Social Media & Google Ads',
+  description: 'MONVEX ist deine Werbeagentur in Bremen: Logos, Websites, Social Media, Google Ads, SEO, Flyer und Fahrzeugbeschriftung. Kontaktiere uns.',
   keywords: [
-    'MONVEX',
-    'MONVEX UG',
-    'digitale Produkte',
-    'MONVEX BusOS',
-    'EasyKFZ24',
     'Werbeagentur',
     'Werbeagentur Bremen',
     'Webdesign',
+    'Social Media',
+    'Google Ads',
     'SEO',
-    'Digitalisierung',
-    'Softwareentwicklung',
-    'Webentwicklung',
-    'Digital Business',
-    'Markenentwicklung',
-    'E-Commerce',
-    'Online-Marketing',
-    'Travel',
-    'Mobility',
+    'Branding',
+    'Logo Design',
+    'Flyer',
+    'Fahrzeugbeschriftung',
+    'MONVEX',
     'Bremen',
   ],
 };
