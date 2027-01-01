@@ -80,7 +80,7 @@ export function SwFooter({ mainUrl }: { mainUrl: string }) {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-sw-line pt-6 text-[.8rem] text-sw-mute sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {company.legalName} · Bremen</p>
+          <p>© {new Date().getFullYear()} {company.name} · Bremen</p>
           <p className="flex gap-5">
             <a href={main('/impressum')} className="hover:text-sw-ink">Impressum</a>
             <a href={main('/datenschutz')} className="hover:text-sw-ink">Datenschutz</a>

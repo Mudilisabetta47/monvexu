@@ -58,37 +58,29 @@ const b = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/A
 const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(e.message));
 await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+// Startseite ist eine Werbeagentur-Seite: Kopfzeile, Aufklappmenü, klare H1; die Produkte bleiben über Fußzeile und /produkte erreichbar
 const nav = p.locator('nav[aria-label="Hauptnavigation"]');
-ok((await nav.locator('a', { hasText: 'Produkte' }).count()) === 1, 'Navigation: Punkt „Produkte“ vorhanden');
-ok((await nav.locator('a', { hasText: 'Technologie' }).count()) === 1, 'Navigation: Punkt „Technologie“ vorhanden');
-const box = await nav.locator('a', { hasText: 'Produkte' }).boundingBox();
-await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.waitForTimeout(900);
-ok(await p.locator('#mega-products').isVisible(), 'Mega-Menü „Produkte“ öffnet beim Hover');
-ok((await p.locator('#mega-products img').count()) >= 2, 'Mega-Menü zeigt zwei Produktvorschauen');
-ok((await p.locator('#mega-products a[href="/produkte/busos#demo"]').count()) === 1 && (await p.locator('#mega-products a[href="https://easykfz24.de/"][rel="noopener noreferrer"]').count()) === 1, 'Mega-Menü: Schnellzugriffe Demo anfragen und easykfz24.de');
+for (const label of ['Leistungen', 'Arbeiten', 'Kunden', 'Branchen']) ok((await nav.locator('a', { hasText: label }).count()) === 1, `Navigation: Punkt „${label}“ vorhanden`);
+ok((await p.locator('header a[href="/#kontakt"]', { hasText: 'Kontaktiere uns' }).count()) >= 1, 'Kopfzeile: Knopf „Kontaktiere uns“');
+await p.getByRole('button', { name: 'Leistungen-Menü öffnen' }).click(); await p.waitForTimeout(900);
+ok((await p.locator('#mega-agency a[href^="/werbeagentur/leistungen/"]').count()) >= 7, 'Aufklappmenü „Leistungen“ zeigt die Werbe-Leistungen');
 await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-ok((await p.locator('#mega-products').count()) === 0, 'Escape schließt das Mega-Menü');
-await p.mouse.move(40, 600); await p.waitForTimeout(300);
-await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.waitForTimeout(900);
-await p.locator('#mega-products a[href="/produkte/busos"]').click(); await p.waitForURL('**/produkte/busos'); ok(true, 'Mega-Menü → /produkte/busos');
-await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
-await p.mouse.move(40, 600); await p.waitForTimeout(300);
-await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 5 }); await p.waitForTimeout(800);
-await p.locator('#mega-products a[href="/produkte/easykfz24"]').click(); await p.waitForURL('**/produkte/easykfz24'); ok(true, 'Mega-Menü → /produkte/easykfz24');
-// Startseite: beide Showcases mit Links
-await p.goto(BASE + '/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
-ok((await p.locator('#produkte #busos').count()) === 1 && (await p.locator('#produkte #easykfz24').count()) === 1, 'Startseite: BusOS- und EasyKFZ24-Showcase');
-ok((await p.locator('#easykfz24 a[href="https://easykfz24.de/"][target=_blank][rel="noopener noreferrer"]').count()) === 1, 'Startseite: „EasyKFZ24 besuchen“ → https://easykfz24.de/ (sicher)');
-ok((await p.locator('#busos a[href="/produkte/busos#demo"]').count()) === 1, 'Startseite: „Demo anfragen“ → /produkte/busos#demo');
-// Hero (Behörden-Layout): H1 nennt Software, Produkte und Werbeagentur; Link zu den Produkten und die Unternehmensdaten sind da
-ok((await p.locator('h1').filter({ hasText: /Software, Produkte und Marken aus Bremen/ }).count()) === 1, 'Hero: H1 „Wir bauen Software, Produkte und Marken aus Bremen.“');
-ok(!/i\.\s?G\./.test(await p.locator('body').innerText()) && (await p.locator('h1 .serif-i').count()) === 1, 'Hero: Akzentwort „aus Bremen.“ gesetzt, kein „i. G.“ mehr auf der Startseite');
+ok((await p.locator('#mega-agency').count()) === 0, 'Escape schließt das Aufklappmenü');
+ok((await p.locator('h1').filter({ hasText: /Deine\s*Werbeagentur\s*aus Bremen/ }).count()) === 1, 'Hero: H1 „Deine Werbeagentur aus Bremen.“');
+const visible = await p.locator('body').innerText();
+ok(!/i\.\s?G\./.test(visible) && !/haftungsbeschränkt/i.test(visible), 'Startseite: kein „i. G.“ und keine „UG (haftungsbeschränkt)“ im sichtbaren Text');
+ok((await p.locator('footer a[href="/produkte"]').count()) === 1 && (await p.locator('footer a[href="/brands"]').count()) === 1, 'Fußzeile: eigene Produkte und Marken verlinkt');
+// Produktseite: beide Showcases mit Links
+await p.goto(BASE + '/produkte', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+ok((await p.locator('#produkte #busos').count()) === 1 && (await p.locator('#produkte #easykfz24').count()) === 1, '/produkte: BusOS- und EasyKFZ24-Showcase');
+ok((await p.locator('#easykfz24 a[href="https://easykfz24.de/"][target=_blank][rel="noopener noreferrer"]').count()) === 1, '/produkte: „EasyKFZ24 besuchen“ → https://easykfz24.de/ (sicher)');
+ok((await p.locator('#busos a[href="/produkte/busos#demo"]').count()) === 1, '/produkte: „Demo anfragen“ → /produkte/busos#demo');
 // Mobil
 const m = await (await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
 await m.goto(BASE + '/', { waitUntil: 'networkidle' }); await m.waitForTimeout(1200);
-await m.getByRole('button', { name: 'Menü öffnen' }).click(); await m.waitForTimeout(1200);
-await m.getByRole('button', { name: /Produkte: Unterpunkte/ }).click(); await m.waitForTimeout(700);
-ok((await m.locator('#mobile-menu a[href="/produkte/busos"]').isVisible()) && (await m.locator('#mobile-menu a[href="/produkte/easykfz24"]').isVisible()), 'Mobil: Menü zeigt beide Produkte');
+await m.getByRole('button', { name: 'Menü öffnen', exact: true }).click(); await m.waitForTimeout(1200);
+await m.getByRole('button', { name: /Leistungen: Unterpunkte/ }).click(); await m.waitForTimeout(700);
+ok(await m.locator('#mobile-menu a[href="/werbeagentur/leistungen/webdesign"]').isVisible(), 'Mobil: Menü zeigt die Leistungen');
 ok(errs.length === 0, `keine JavaScript-Fehler (${errs.length})`);
 await b.close();
 console.log(fails.length ? `\n${fails.length} FEHLER` : '\nOK – alle Produktprüfungen bestanden.');

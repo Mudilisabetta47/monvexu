@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
+import { HeroVisual, sceneFor } from '@/components/agentur/HeroVisual';
+import { IconBadge } from '@/components/agentur/IconBadge';
+import { serviceIcon } from '@/components/agentur/icons';
 import { AgencyHero } from './AgencyHero';
 import { AgencyCta } from './AgencyCta';
 import { Block, FaqList, RelatedLinks } from './Sections';
@@ -76,15 +79,7 @@ export function RegionPage({ industry, region, note }: { industry: Industry; reg
         lead={note.intro}
         chips={region.places.slice(0, 6)}
         secondary={{ label: `Alle Infos für ${industry.name}`, href: industryPath(industry) }}
-        aside={
-          <div className="rounded-[28px] border border-white/15 bg-white/[.07] p-7 text-white shadow-lift backdrop-blur-sm">
-            <p className="flex items-center gap-2 font-mono text-[.66rem] uppercase tracking-[.18em] text-white/50">
-              <MapPin size={14} /> {region.name}
-            </p>
-            <p className="mt-4 text-[1.4rem] font-semibold leading-tight tracking-tight">{industry.name} in {region.name} sichtbar machen.</p>
-            <p className="mt-3 text-[.92rem] leading-relaxed text-white/65">Website, lokale Suche, Anzeigen und Auftritt – abgestimmt auf Ihren Markt vor Ort.</p>
-          </div>
-        }
+        aside={<HeroVisual icon={MapPin} label={region.name} scene={sceneFor(industry.slug)} title={`${industry.name} vor Ort`} items={['Website', 'Lokale Suche', 'Anzeigen', 'Auftritt']} />}
       />
 
       <Block tone="white">
@@ -92,9 +87,9 @@ export function RegionPage({ industry, region, note }: { industry: Industry; reg
         <div className="mt-14 grid gap-5 md:grid-cols-2">
           {note.angles.map((a, i) => (
             <Reveal key={a.title} delay={i * 0.08}>
-              <article className="h-full rounded-[26px] border border-line bg-paper p-8 shadow-card">
-                <span className="font-mono text-[.7rem] tracking-[.2em] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-5 text-h3 font-semibold">{a.title}</h3>
+              <article className="h-full rounded-[28px] bg-paper p-8">
+                <IconBadge icon={MapPin} size="lg" tone="solid" />
+                <h3 className="poster mt-6 hyphens-auto text-[2rem] [overflow-wrap:anywhere]">{a.title}</h3>
                 <p className="mt-3 leading-relaxed text-graphite">{a.text}</p>
               </article>
             </Reveal>
@@ -104,7 +99,8 @@ export function RegionPage({ industry, region, note }: { industry: Industry; reg
           <h3 className="eyebrow">Typische Einzugsgebiete in {region.name}</h3>
           <ul className="mt-5 flex flex-wrap gap-2">
             {region.places.map((p) => (
-              <li key={p} className="rounded-full border border-line bg-white px-4 py-2 text-[.88rem] text-graphite">
+              <li key={p} className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-[.88rem] font-medium text-graphite">
+                <MapPin size={15} aria-hidden className="text-ember" />
                 {p}
               </li>
             ))}
@@ -121,7 +117,7 @@ export function RegionPage({ industry, region, note }: { industry: Industry; reg
                 <span className="h-px w-10 bg-ink/25" />
                 Erster Schritt
               </p>
-              <h2 className="mt-5 text-h3 font-semibold">So würden wir in {region.name} starten</h2>
+              <h2 className="poster mt-5 text-[clamp(2.2rem,1.4rem+2.2vw,3.2rem)]">So würden wir in {region.name} starten</h2>
             </div>
             <Reveal className="lg:col-span-8">
               <p className="text-lead text-graphite">{note.firstStep}</p>
@@ -133,13 +129,17 @@ export function RegionPage({ industry, region, note }: { industry: Industry; reg
       <Block tone="white">
         <SectionHead index="03" label="Leistungen" title={`Was wir für ${industry.name}\nin *${region.name}* tun`} />
         <ul className="mt-10 flex flex-wrap gap-2">
-          {usedServices.map((sv) => (
-            <li key={sv}>
-              <Link href={servicePath(sv)} className="inline-block rounded-full border border-line bg-white px-5 py-3 text-[.95rem] font-medium transition-all duration-500 hover:border-ink hover:bg-ink hover:text-white">
-                {getService(sv)?.name}
-              </Link>
-            </li>
-          ))}
+          {usedServices.map((sv) => {
+            const Icon = serviceIcon(sv);
+            return (
+              <li key={sv}>
+                <Link href={servicePath(sv)} className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink/10 bg-paper py-3 pl-4 pr-5 text-[.95rem] font-semibold transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white">
+                  <Icon size={18} aria-hidden className="text-ember" />
+                  {getService(sv)?.name}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-8 text-[.95rem] text-graphite">
           Probleme, Lösungen und Umsetzungen im Detail: <Link href={industryPath(industry)} className="link-u font-medium text-ink">Werbeagentur für {industry.name}</Link>.

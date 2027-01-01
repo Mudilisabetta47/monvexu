@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import { HeroVisual, sceneFor } from '@/components/agentur/HeroVisual';
+import { industryIcon } from '@/components/agentur/icons';
 import { AgencyHero } from './AgencyHero';
 import { AgencyCta } from './AgencyCta';
-import { Compliance, ExampleList, FaqList, ProblemGrid, ProcessSteps, RelatedLinks, SolutionGrid, WhyMonvex } from './Sections';
+import { Compliance, ExampleList, FaqList, ProblemGrid, ProcessSteps, RelatedLinks, SolutionGrid } from './Sections';
 import { RegionGrid, SubIndustryGrid } from './Cards';
 import { JsonLd } from '@/components/ui/JsonLd';
 import {
@@ -45,19 +47,7 @@ export function IndustryPage({ industry, parent }: { industry: Industry; parent?
         lead={industry.lead}
         chips={industry.segments}
         secondary={{ label: 'Lösungen ansehen', href: '#loesungen' }}
-        aside={
-          <div className="rounded-[28px] border border-white/15 bg-white/[.07] p-7 text-white shadow-lift backdrop-blur-sm">
-            <p className="font-mono text-[.66rem] uppercase tracking-[.18em] text-white/50">Was wir für {industry.name} umsetzen</p>
-            <ul className="mt-5 space-y-3">
-              {industry.solutions.slice(0, 5).map((s) => (
-                <li key={s.title} className="flex gap-3 text-[.95rem] leading-snug text-white/85">
-                  <Check size={17} className="mt-0.5 shrink-0 text-ember" />
-                  {s.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
+        aside={<HeroVisual icon={industryIcon(industry.slug)} label={industry.name} scene={sceneFor(parent?.slug ?? industry.slug)} title="Das machen wir für Sie" items={industry.solutions.map((s) => s.title)} />}
       />
       <ProblemGrid title={`Was ${industry.name}\nonline *ausbremst.*`} items={industry.problems} />
       <div id="loesungen" />
@@ -84,9 +74,8 @@ export function IndustryPage({ industry, parent }: { industry: Industry; parent?
         </section>
       )}
       <ProcessSteps index="04" />
-      <WhyMonvex index="05" />
-      <RegionGrid industry={industry} regions={regions} index="06" />
-      <FaqList items={industry.faq} index={regions.length ? '07' : '06'} />
+      <RegionGrid industry={industry} regions={regions} index="05" />
+      <FaqList items={industry.faq} index={regions.length ? '06' : '05'} />
       <RelatedLinks
         groups={[
           { title: 'Passende Leistungen', links: usedServices.map((s) => ({ label: getService(s)?.name ?? s, href: servicePath(s) })) },

@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { brands, brandStatusLabel, brandTypeLabel } from '@/data/brands';
 import Image from 'next/image';
 import { pillars, products } from '@/data/products';
-import { AGENCY_BASE, agencyServices, industries, industryPath, servicePath } from '@/data/agency';
+import { AGENCY_BASE, adServices, servicePath } from '@/data/agency';
 import { legal, type MegaId } from '@/data/site';
 import { BrandLogo } from '@/components/brands/BrandLogo';
-import { Button } from '@/components/ui/Button';
+import { IconBadge } from '@/components/agentur/IconBadge';
+import { serviceIcon } from '@/components/agentur/icons';
 
 type PanelProps = { onNavigate: () => void };
 
@@ -97,52 +98,48 @@ function BrandsPanel({ onNavigate }: PanelProps) {
   );
 }
 
-/** Mega-Menü „Werbeagentur“: Leistungen + Branchen + Website-Check – automatisch aus data/agency. */
+/** Aufklappmenü „Leistungen“: nur die Werbe-Leistungen, groß und klar, daneben der Kontakt. */
 function AgencyPanel({ onNavigate }: PanelProps) {
   const phone = legal.phone;
   return (
-    <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr_.95fr]">
-      <Col title="Leistungen" href={`${AGENCY_BASE}/leistungen`}>
-        {agencyServices.map((s, i) => (
-          <Item key={s.slug} href={servicePath(s.slug)} onNavigate={onNavigate} i={i}>
-            {s.name}
-          </Item>
-        ))}
-      </Col>
-
-      <Col title="Branchen" href={`${AGENCY_BASE}/branchen`}>
-        {industries.map((ind, i) => (
-          <Item key={ind.slug} href={industryPath(ind)} onNavigate={onNavigate} i={i}>
-            {ind.name}
-          </Item>
-        ))}
-      </Col>
-
-      <div className="relative flex animate-rise flex-col justify-between overflow-hidden rounded-[24px] bg-ink p-6 text-white shadow-lift" style={rise(2)}>
-        <span aria-hidden className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-ember/45 blur-3xl" />
-        <div className="relative">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-ember px-3 py-1.5 font-mono text-[.6rem] font-medium uppercase tracking-[.16em]">
-            <Sparkles size={11} /> Kostenlos · KI
-          </span>
-          <p className="mt-5 text-[1.9rem] font-semibold leading-[.98] tracking-[-0.05em]">
-            Website-<span className="serif-i text-ember">Check</span>
-          </p>
-          <p className="mt-3 text-[.9rem] leading-snug text-white/75">Adresse eingeben, 30 Sekunden warten: Punktzahl, Auswertung und drei konkrete Verbesserungen.</p>
-          <ul className="mt-4 grid gap-1.5 text-[.84rem] text-white/85">
-            {['Technik & Tempo', 'Mobil & SEO', 'Vertrauen & Kontakt'].map((t) => (
-              <li key={t} className="flex items-center gap-2"><Check size={13} className="text-ember" /> {t}</li>
-            ))}
-          </ul>
+    <div className="grid gap-6 lg:grid-cols-[1.9fr_1fr]">
+      <div className="flex flex-col justify-between">
+        <ul className="grid grid-cols-2 gap-x-8">
+          {adServices.map((s, i) => (
+            <li key={s.slug} className="animate-rise border-b border-line" style={rise(i)}>
+              <Link href={servicePath(s.slug)} onClick={onNavigate} className="group flex items-center justify-between gap-3 py-2.5">
+                <span className="flex min-w-0 items-center gap-3">
+                  <IconBadge icon={serviceIcon(s.slug)} size="sm" className="transition-colors group-hover:bg-ember group-hover:text-white" />
+                  <span className="poster text-[1.65rem] transition-colors group-hover:text-ember">{s.name}</span>
+                </span>
+                <ArrowUpRight size={19} aria-hidden className="shrink-0 text-mute transition-all duration-300 group-hover:rotate-45 group-hover:text-ember" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2 text-[.95rem] font-semibold">
+          <Link href={`${AGENCY_BASE}/leistungen`} onClick={onNavigate} className="link-u">
+            Alle Leistungen
+          </Link>
+          <Link href="/website-check" onClick={onNavigate} className="link-u">
+            Kostenloser Website-Check
+          </Link>
         </div>
-        <div className="relative mt-6 grid gap-3">
-          <Button href="/website-check" variant="light" magnetic={false} className="w-full justify-between">
-            Jetzt prüfen
-          </Button>
-          <Link href="/check" onClick={onNavigate} className="text-center text-[.86rem] text-white/75 transition-colors hover:text-white">
-            oder <span className="link-u font-medium text-white">persönlichen Check anfordern</span>
+      </div>
+
+      <div className="flex animate-rise flex-col justify-between rounded-[24px] bg-ember p-7 text-ink" style={rise(2)}>
+        <p className="poster text-[3.4rem]">
+          Was hast du <span className="block text-white">vor?</span>
+        </p>
+        <div className="mt-8">
+          <Link href="/#kontakt" onClick={onNavigate} className="group flex items-center justify-between gap-3 rounded-full bg-ink py-2 pl-6 pr-2 font-semibold text-white">
+            Kontaktiere uns
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-ember transition-transform duration-500 group-hover:rotate-45">
+              <ArrowUpRight size={17} aria-hidden />
+            </span>
           </Link>
           {phone && (
-            <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-center text-[.82rem] text-white/60 transition-colors hover:text-white">
+            <a href={`tel:${phone.replace(/\s/g, '')}`} className="mt-4 block text-center font-semibold">
               {phone}
             </a>
           )}

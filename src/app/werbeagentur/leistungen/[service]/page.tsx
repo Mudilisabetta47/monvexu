@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { AgencyHero } from '@/components/agency/AgencyHero';
+import { HeroVisual } from '@/components/agentur/HeroVisual';
+import { IconBadge } from '@/components/agentur/IconBadge';
+import { serviceIcon } from '@/components/agentur/icons';
 import { AgencyCta } from '@/components/agency/AgencyCta';
 import { Block, FaqList, RelatedLinks } from '@/components/agency/Sections';
 import { SectionHead } from '@/components/ui/SectionHead';
@@ -43,19 +46,7 @@ export default async function ServicePage({ params }: P) {
         h1={s.h1}
         lead={s.lead}
         chips={s.covers}
-        aside={
-          <div className="rounded-[28px] border border-white/15 bg-white/[.07] p-7 text-white shadow-lift backdrop-blur-sm">
-            <p className="font-mono text-[.66rem] uppercase tracking-[.18em] text-white/50">Enthalten</p>
-            <ul className="mt-5 space-y-3">
-              {s.deliverables.slice(0, 5).map((d) => (
-                <li key={d} className="flex gap-3 text-[.95rem] leading-snug text-white/85">
-                  <Check size={17} className="mt-0.5 shrink-0 text-ember" />
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </div>
-        }
+        aside={<HeroVisual icon={serviceIcon(s.slug)} label={s.name} title="Enthalten" items={s.deliverables} />}
       />
       <Block tone="white">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -84,9 +75,9 @@ export default async function ServicePage({ params }: P) {
         <div className="mt-14 grid gap-5 md:grid-cols-3">
           {s.benefits.map((b, i) => (
             <Reveal key={b.title} delay={i * 0.07}>
-              <div className="h-full rounded-[24px] border border-line bg-white p-7 shadow-card">
-                <span className="font-mono text-[.7rem] tracking-[.2em] text-ember-deep">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-5 text-h3 font-semibold">{b.title}</h3>
+              <div className="h-full rounded-[28px] bg-white p-7 shadow-card">
+                <IconBadge icon={serviceIcon(s.slug)} size="lg" tone="solid" />
+                <h3 className="poster mt-6 hyphens-auto text-[2rem] [overflow-wrap:anywhere]">{b.title}</h3>
                 <p className="mt-3 leading-relaxed text-graphite">{b.text}</p>
               </div>
             </Reveal>

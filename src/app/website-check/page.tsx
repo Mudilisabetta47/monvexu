@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Check } from 'lucide-react';
+import { Gauge, Handshake, Search, Smartphone, Sparkles } from 'lucide-react';
 import { SiteCheckTool } from '@/components/sections/SiteCheckTool';
 import { Reveal } from '@/components/ui/Reveal';
 import { JsonLd } from '@/components/ui/JsonLd';
@@ -12,27 +12,33 @@ const DESC = 'Kostenloser Website-Check mit KI-Auswertung: Technik, Mobil, SEO u
 
 export const metadata: Metadata = agencyMetadata({ title: TITLE, description: DESC, path: PATH });
 
-const POINTS = ['Technik: HTTPS, Tempo, Sicherheit', 'Mobil: Darstellung auf dem Smartphone', 'SEO: Titel, Überschriften, Sitemap', 'Vertrauen: Kontakt, Impressum, Datenschutz', 'KI: individuelle Einschätzung und 3 Verbesserungen'];
+const POINTS = [
+  { icon: Gauge, t: 'Technik: HTTPS, Tempo, Sicherheit' },
+  { icon: Smartphone, t: 'Mobil: Darstellung auf dem Smartphone' },
+  { icon: Search, t: 'SEO: Titel, Überschriften, Sitemap' },
+  { icon: Handshake, t: 'Vertrauen: Kontakt, Impressum, Datenschutz' },
+  { icon: Sparkles, t: 'KI: individuelle Einschätzung und 3 Verbesserungen' },
+];
 
 export default function WebsiteCheckPage() {
   const crumbs = [{ name: 'MONVEX', path: '/' }, { name: 'Website-Check', path: PATH }];
   return (
     <>
       <JsonLd data={[breadcrumbSchema(crumbs), webPageSchema({ name: TITLE, description: DESC, path: PATH }), { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'KI-Website-Check', url: `${SITE_URL}${PATH}`, applicationCategory: 'BusinessApplication', operatingSystem: 'Web', inLanguage: 'de-DE', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, provider: { '@id': `${SITE_URL}/#organization` } }]} />
-      <section className="relative isolate overflow-hidden pb-28 pt-32 sm:pt-40">
-        <div className="grid-bg pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_80%_60%_at_50%_20%,#000_30%,transparent_100%)]" />
-        <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-ember/[.1] blur-[110px]" />
-        <div className="shell">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow flex items-center justify-center gap-3"><span className="rounded-full bg-ember px-3 py-1.5 text-[.66rem] font-medium text-white">Kostenlos</span> KI-Website-Check</p>
-            <h1 className="mt-6 text-[clamp(2.4rem,1.1rem+5vw,5.6rem)] font-semibold leading-[.95] tracking-[-0.055em]">Wie gut ist Ihre Website <span className="serif-i text-ember">wirklich?</span></h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lead text-graphite">Adresse eingeben, 30 Sekunden warten, fertig: Sie erhalten eine Bewertung mit Punktzahl und eine KI-Einschätzung mit drei konkreten Verbesserungen.</p>
+      <section className="relative overflow-hidden bg-paper pb-28">
+        <div className="bg-ember pb-24 pt-32 sm:pt-40">
+          <div className="shell mx-auto max-w-4xl text-center">
+            <p className="eyebrow flex items-center justify-center gap-3 !text-ink"><span className="rounded-full bg-ink px-3 py-1.5 text-[.66rem] font-medium text-white">Kostenlos</span> KI-Website-Check</p>
+            <h1 className="poster mt-6 text-[clamp(3.2rem,1.4rem+7vw,7.4rem)]">Wie gut ist Ihre Website <span className="text-white">wirklich?</span></h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lead font-medium text-ink">Adresse eingeben, 30 Sekunden warten, fertig: Sie erhalten eine Bewertung mit Punktzahl und eine KI-Einschätzung mit drei konkreten Verbesserungen.</p>
           </div>
-          <div className="mt-12"><SiteCheckTool /></div>
+        </div>
+        <div className="shell">
+          <div className="-mt-10"><SiteCheckTool /></div>
           <Reveal className="mx-auto mt-20 max-w-4xl">
             <h2 className="eyebrow text-center">Das wird geprüft</h2>
             <ul className="mt-6 flex flex-wrap justify-center gap-2">
-              {POINTS.map((p) => (<li key={p} className="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5 text-[.9rem] text-graphite"><Check size={14} className="text-ember" /> {p}</li>))}
+              {POINTS.map((p) => (<li key={p.t} className="flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2.5 text-[.9rem] font-medium text-graphite"><p.icon size={17} aria-hidden className="text-ember" /> {p.t}</li>))}
             </ul>
           </Reveal>
         </div>
